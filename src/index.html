@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:;">
+  <title>AdminPanelVG</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">VG</div><div><b>AdminPanelVG</b><small>VibeGram control</small></div></div>
+      <div class="side-label">УПРАВЛЕНИЕ</div>
+      <button class="nav-item active" data-page="overview"><span>◫</span> Обзор</button>
+      <button class="nav-item" data-page="accounts"><span>♙</span> Аккаунты</button>
+      <button class="nav-item" data-page="numbers"><span>▣</span> Виртуальные номера</button>
+      <button class="nav-item" data-page="admins"><span>⬡</span> Администраторы</button>
+      <button class="nav-item" data-page="logs"><span>≡</span> Журнал действий</button>
+      <div class="sidebar-bottom"><div class="connection"><i></i><span>Демо-режим</span></div><small>Подключение к серверу VibeGram<br>ещё не настроено</small></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><div class="eyebrow">VIBEGRAM / ADMINISTRATION</div><h1 id="page-title">Обзор</h1></div>
+        <div class="top-actions"><span class="demo-pill">DEMO</span><div class="profile"><div class="avatar">O</div><div><b>Владелец</b><small>OWNER</small></div></div></div>
+      </header>
+
+      <section id="page-overview" class="page active">
+        <div class="welcome"><div><div class="eyebrow light">ПАНЕЛЬ ВЛАДЕЛЬЦА</div><h2>Всё под контролем.</h2><p>Управляйте аккаунтами и внутренними номерами VibeGram.</p></div><div class="welcome-icon">✦</div></div>
+        <div class="stats">
+          <article class="stat-card"><span>Всего аккаунтов</span><strong id="stat-users">4</strong><small>В демонстрационных данных</small></article>
+          <article class="stat-card"><span>Выдано номеров</span><strong id="stat-numbers">2</strong><small>Внутренние ID VibeGram</small></article>
+          <article class="stat-card"><span>Администраторы</span><strong>1</strong><small>Владелец панели</small></article>
+        </div>
+        <div class="section-head"><div><h3>Быстрые действия</h3><p>Основные инструменты управления</p></div></div>
+        <div class="quick-grid">
+          <button class="quick-card" data-go="accounts"><span class="quick-icon">♙</span><b>Открыть аккаунты</b><small>Поиск и просмотр пользователей</small><span class="arrow">↗</span></button>
+          <button class="quick-card" data-go="numbers"><span class="quick-icon">▣</span><b>Выдать виртуальный номер</b><small>Назначить внутренний ID аккаунту</small><span class="arrow">↗</span></button>
+          <button class="quick-card" data-go="logs"><span class="quick-icon">≡</span><b>Посмотреть журнал</b><small>История действий в этой демо-сессии</small><span class="arrow">↗</span></button>
+        </div>
+        <div class="notice"><span>ⓘ</span><div><b>Сейчас включён демонстрационный режим</b><p>Показаны тестовые аккаунты. Реальные действия появятся после подключения защищённого API VibeGram.</p></div></div>
+      </section>
+
+      <section id="page-accounts" class="page">
+        <div class="section-head"><div><h3>Аккаунты</h3><p>Пользователи, которым можно назначить внутренний номер</p></div><div class="search-wrap"><span>⌕</span><input id="user-search" placeholder="Поиск по имени или ID..."></div></div>
+        <div class="table-wrap"><table><thead><tr><th>ПОЛЬЗОВАТЕЛЬ</th><th>ID АККАУНТА</th><th>РОЛЬ</th><th>ВИРТУАЛЬНЫЙ НОМЕР</th><th>СТАТУС</th></tr></thead><tbody id="users-table"></tbody></table></div>
+      </section>
+
+      <section id="page-numbers" class="page">
+        <div class="section-head"><div><h3>Виртуальные номера</h3><p>Внутренние идентификаторы VibeGram — не телефонные номера</p></div></div>
+        <div class="number-layout">
+          <div class="panel">
+            <div class="panel-title"><span class="panel-icon">＋</span><div><b>Выдать номер</b><small>Назначить номер пользователю или владельцу</small></div></div>
+            <label for="assign-user">Аккаунт пользователя</label>
+            <select id="assign-user"></select>
+            <label for="number-value">Внутренний номер</label>
+            <div class="input-row"><input id="number-value" placeholder="Например, VG-104827" maxlength="24"><button id="generate-number" class="secondary-btn">Сгенерировать</button></div>
+            <button id="assign-number" class="primary-btn">Выдать номер</button>
+            <p class="form-hint">Номер будет сохранён только в демо-данных этого приложения.</p>
+          </div>
+          <div class="panel number-info"><div class="big-number">▣</div><h3>Что такое виртуальный номер?</h3><p>Это уникальный внутренний идентификатор профиля VibeGram. Его можно выдать обычному пользователю или своему аккаунту владельца.</p><ul><li>Назначение и отзыв номера</li><li>Один активный номер на аккаунт</li><li>Запись операций в журнал</li></ul></div>
+        </div>
+        <div class="section-head compact"><div><h3>Назначенные номера</h3><p>Текущие демонстрационные назначения</p></div></div>
+        <div class="table-wrap"><table><thead><tr><th>НОМЕР</th><th>АККАУНТ</th><th>НАЗНАЧЕН</th><th>ДЕЙСТВИЕ</th></tr></thead><tbody id="numbers-table"></tbody></table></div>
+      </section>
+
+      <section id="page-admins" class="page">
+        <div class="section-head"><div><h3>Администраторы</h3><p>Роли и доступ к панели</p></div></div>
+        <div class="panel"><div class="admin-row"><div class="avatar large">O</div><div class="grow"><b>Владелец</b><small>Главный администратор · полный доступ</small></div><span class="role-badge owner">OWNER</span></div><div class="muted-note">Управление ролями будет подключено к серверной системе VibeGram после настройки API. Нельзя назначить владельца через локальный интерфейс.</div></div>
+      </section>
+
+      <section id="page-logs" class="page">
+        <div class="section-head"><div><h3>Журнал действий</h3><p>События текущей демонстрационной сессии</p></div></div>
+        <div class="table-wrap"><table><thead><tr><th>ВРЕМЯ</th><th>АДМИНИСТРАТОР</th><th>ДЕЙСТВИЕ</th><th>РЕЗУЛЬТАТ</th></tr></thead><tbody id="logs-table"></tbody></table></div>
+      </section>
+      <footer>AdminPanelVG <span>•</span> VibeGram administration <span class="footer-right">Локальный демо-режим</span></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="renderer.js"></script>
+</body>
+</html>
