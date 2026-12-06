@@ -1,0 +1,13 @@
+{
+  "name": "adminpanelvg",
+  "version": "0.1.0",
+  "private": true,
+  "description": "VibeGram desktop administration panel",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^39.0.0"
+  }
+}
